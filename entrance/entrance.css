@@ -1,0 +1,216 @@
+.entrance {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.entrance .skip { opacity: 0; pointer-events: none; }
+.entrance .skip:focus-visible { opacity: 1; pointer-events: auto; }
+
+.entrance-header {
+  width: min(100% - 1.6rem, 16rem);
+  margin: .65rem auto 0;
+  padding: .7rem .8rem .6rem;
+  background-color: #211C15;
+}
+
+.entrance h1.entrance-title {
+  font-size: clamp(2.55rem, 1.65rem + 4.7vw, 4.5rem);
+  line-height: 1;
+}
+
+.entrance-ornament {
+  display: block;
+  width: min(11rem, 70%);
+  height: auto;
+  margin: .55rem auto 0;
+  fill: none;
+  stroke: #a78a55;
+  stroke-linecap: round;
+  stroke-width: 1;
+}
+
+.entrance-ornament-center { fill: #a78a55; }
+
+.entrance-address {
+  margin: .28rem 0 0;
+  color: #bca47b;
+  font-size: .86rem;
+  letter-spacing: .07em;
+  text-align: center;
+}
+
+.entrance-main {
+  --entrance-heading-size: clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem);
+  --entrance-intro-gap: clamp(1rem, 2.5vw, 1.35rem);
+  --entrance-section-gap: clamp(1.45rem, 4vw, 2.4rem);
+  --entrance-counter-gap: calc(clamp(1.85rem, 4.4vw, 2.55rem) + .2rem);
+  --entrance-profile-row-gap: .55rem;
+  --entrance-profile-line-height: calc(1.15 * 1.68rem);
+  max-width: 48rem;
+  margin-block: var(--entrance-section-gap) var(--entrance-counter-gap);
+  text-align: center;
+}
+
+.entrance-main p {
+  margin: .65rem auto 0;
+  max-width: 46ch;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.entrance-welcome {
+  display: grid;
+  justify-items: center;
+  gap: var(--entrance-intro-gap);
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.entrance-welcome h2 {
+  margin-bottom: 0;
+  font-size: var(--entrance-heading-size);
+}
+
+.entrance-intro { width: min(100%, 46ch); }
+
+.entrance-intro p {
+  margin: 0;
+  text-align: left;
+}
+
+.entrance-intro p + p { margin-top: .65rem; }
+
+.entrance-projects { margin-top: var(--entrance-section-gap); }
+
+.entrance-projects h2, .entrance-section h2 {
+  font-size: calc(var(--entrance-heading-size) * .72);
+}
+
+.entrance-projects h2 {
+  scroll-margin-top: 1rem;
+}
+
+#projects-title:focus { outline: none; }
+
+.entrance-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(.85rem, 3.5vw, 1.35rem) clamp(1rem, 4vw, 1.55rem);
+  border: 1px solid #9a8159;
+  border-radius: .4rem;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 3px var(--panel), inset 0 0 0 4px #634629;
+}
+
+.entrance-project-images {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 17.9rem);
+  margin-inline: auto;
+  padding-block-start: 0;
+}
+
+.entrance-project h3 {
+  --project-title-size: clamp(1.25rem, 1.12rem + .55vw, 1.55rem);
+  margin: 0;
+  font-family: Marcellus, serif;
+  font-size: calc(var(--project-title-size) * .9);
+  font-weight: 400;
+  line-height: calc(var(--project-title-size) * 1.15);
+  text-wrap: balance;
+}
+
+.entrance-project p { text-align: left; }
+
+.entrance-project .button.welcome-download {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: .85rem;
+}
+
+.entrance-section {
+  margin-top: clamp(1.65rem, 4.4vw, 2.55rem);
+}
+
+.entrance-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--entrance-profile-row-gap) clamp(1rem, 3vw, 1.65rem);
+}
+
+.entrance-profile-links :is(a, button) {
+  display: block;
+  max-width: 100%;
+  font: inherit;
+  font-size: 1.15em;
+  line-height: var(--entrance-profile-line-height);
+  color: var(--app-gold);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.entrance-profile-links button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 37rem) {
+  .entrance-project { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 44rem) {
+  .entrance-profile-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* The Share row sits below the Banjo Hangout link in the stacked layout. */
+  .entrance-main:has(#share-page:not([hidden])) {
+    margin-bottom: calc(var(--entrance-counter-gap) + var(--entrance-profile-row-gap) + var(--entrance-profile-line-height));
+  }
+}
+
+.entrance-share { margin-top: .55rem; }
+.entrance-share:not(:has(#share-address:not([hidden]), #share-status:not(:empty))) { margin-top: 0; }
+
+.entrance-share #share-status {
+  margin: 0;
+  width: min(100%, 46ch);
+  text-align: left;
+}
+
+.entrance-viewers {
+  /* Roboto leaves more space above the footer text than below the profile text. */
+  margin-top: calc(var(--entrance-counter-gap) + .105rem);
+}
+.entrance-viewers .counters-single { margin-top: 0; text-align: center; transform: translateY(5px); }
+
+.is-android .entrance-main {
+  --entrance-intro-gap: clamp(.8rem, 2.3vw, 1.15rem);
+  --entrance-section-gap: clamp(1.15rem, 3.5vw, 1.85rem);
+  --entrance-counter-gap: clamp(1.35rem, 3.8vw, 1.95rem);
+  --entrance-profile-line-height: calc(.96 * 1.5rem);
+  margin-bottom: var(--entrance-counter-gap);
+}
+.is-android .entrance-main h2 { font-size: var(--android-heading-size); }
+.is-android .entrance-main :is(.entrance-projects, .entrance-section) h2 { font-size: calc(var(--android-heading-size) * .9); }
+.is-android .entrance-project h3 { font-size: calc(var(--android-heading-size) * .86); line-height: 1.2; }
+.is-android .entrance-project { gap: clamp(.85rem, 2.5vw, 1.5rem); padding-block: .85rem; }
+.is-android .entrance-section:not(.entrance-viewers) { margin-top: clamp(1.25rem, 3.8vw, 2rem); }
+.is-android .entrance-profile-links :is(a, button) { font-size: .96rem; }
+.is-android .entrance-main:has(#share-page:not([hidden])) { margin-bottom: var(--entrance-counter-gap); }
+.is-android .entrance-viewers { margin-top: calc(var(--entrance-counter-gap) + .01rem); }
+.is-android .entrance-viewers .counters-single { transform: none; }
+
+.entrance-footer .footer-inner { max-width: 34rem; }

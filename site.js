@@ -1,6 +1,33 @@
 "use strict";
 (() => {
+  const isAndroid = navigator.userAgentData?.platform === 'Android' ||
+    /\bAndroid\b/i.test(navigator.userAgent);
+  if (isAndroid) {
+    document.documentElement.classList.add('is-android');
+    document.querySelectorAll('[data-image-instructions]').forEach((caption) => {
+      caption.textContent = 'Click or tap an image to view larger.';
+    });
+    document.querySelectorAll('[data-android-viewer-label]').forEach((control) => {
+      control.textContent = control.dataset.androidViewerLabel;
+    });
+    const projectMenu = document.getElementById('menu');
+    const projectsRow = document.querySelector('.menu-projects-link');
+    const projectsLink = projectsRow?.querySelector('a');
+    if (projectMenu && projectsLink) {
+      const item = document.createElement('li');
+      item.append(projectsLink);
+      projectMenu.insertBefore(item, projectMenu.lastElementChild);
+      projectsRow.hidden = true;
+    }
+  }
+
   const legacyFragments = {
+    "top": "/banjo-head-tuning-helper/#top",
+    "home": "/banjo-head-tuning-helper/#home",
+    "hero-title": "/banjo-head-tuning-helper/#hero-title",
+    "menu": "/banjo-head-tuning-helper/#menu",
+    "project-menu-link": "/banjo-head-tuning-helper/#project-menu-link",
+    "android-qr-panel": "/banjo-head-tuning-helper/#android-qr-panel",
     "how": "/about/",
     "how-title": "/about/#how-title",
     "iphone-note-title": "/about/#iphone-note-title",
@@ -49,7 +76,7 @@
   window.addEventListener('hashchange', followLegacyFragment);
 
   let menuScrollFrame;
-  const menuShortcut = document.getElementById('contact-menu-link') || document.getElementById('screenshots-menu-link') || document.getElementById('story-menu-link') || document.getElementById('about-menu-link') || document.getElementById('install-menu-link') || document.getElementById('home-menu-link');
+  const menuShortcut = document.getElementById('project-menu-link');
   menuShortcut?.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -136,53 +163,59 @@
       magnify(x / bounds.width, y / bounds.height);
     }
 
-    viewerStage.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') magnifyAtPointer(event);
-    });
-    viewerStage.addEventListener('pointermove', (event) => {
-      if (event.pointerId === touchPointer) magnifyAtPointer(event);
-    });
-    viewer.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      const tolerance = viewerStage.classList.contains('is-mouse-zoom') ? 8 : 0;
-      magnifyAtPointer(event, tolerance);
-    });
-    viewer.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse' && viewerStage.classList.contains('is-mouse-zoom')) resetMagnification();
-    });
-    viewerStage.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'touch' || !event.isPrimary) return;
-      touchPointer = event.pointerId;
-      viewerStage.setPointerCapture(touchPointer);
-      magnifyAtPointer(event);
-    });
-    viewerStage.addEventListener('lostpointercapture', (event) => {
-      if (event.pointerId !== touchPointer) return;
-      touchPointer = undefined;
-      resetMagnification();
-    });
+    if (!isAndroid) {
+      viewerStage.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') magnifyAtPointer(event);
+      });
+      viewer.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const tolerance = viewerStage.classList.contains('is-mouse-zoom') ? 8 : 0;
+        magnifyAtPointer(event, tolerance);
+      });
+      viewer.addEventListener('pointerleave', (event) => {
+        if (event.pointerType === 'mouse' && viewerStage.classList.contains('is-mouse-zoom')) resetMagnification();
+      });
 
-    const arrowOffsets = new Map([
-      ['ArrowLeft', [-0.1, 0]], ['ArrowRight', [0.1, 0]],
-      ['ArrowUp', [0, -0.1]], ['ArrowDown', [0, 0.1]],
-    ]);
-    viewerStage.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key === 'Enter') {
+      viewerStage.addEventListener('pointermove', (event) => {
+        if (event.pointerId === touchPointer) magnifyAtPointer(event);
+      });
+      viewerStage.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !event.isPrimary) return;
+        touchPointer = event.pointerId;
+        viewerStage.setPointerCapture(touchPointer);
+        magnifyAtPointer(event);
+      });
+      viewerStage.addEventListener('lostpointercapture', (event) => {
+        if (event.pointerId !== touchPointer) return;
+        touchPointer = undefined;
+        resetMagnification();
+      });
+
+      const arrowOffsets = new Map([
+        ['ArrowLeft', [-0.1, 0]], ['ArrowRight', [0.1, 0]],
+        ['ArrowUp', [0, -0.1]], ['ArrowDown', [0, 0.1]],
+      ]);
+      viewerStage.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (event.repeat) return;
+          if (viewerStage.classList.contains('is-magnified')) resetMagnification();
+          else magnify(0.5, 0.5);
+          return;
+        }
+        const offset = arrowOffsets.get(event.key);
+        if (!offset) return;
         event.preventDefault();
-        if (event.repeat) return;
-        if (viewerStage.classList.contains('is-magnified')) resetMagnification();
-        else magnify(0.5, 0.5);
-        return;
-      }
-      const offset = arrowOffsets.get(event.key);
-      if (!offset) return;
-      event.preventDefault();
-      magnify(zoomX + offset[0], zoomY + offset[1]);
-    });
-    viewerStage.addEventListener('blur', () => {
-      if (!viewerStage.matches(':hover') && touchPointer === undefined) resetMagnification();
-    });
+        magnify(zoomX + offset[0], zoomY + offset[1]);
+      });
+      viewerStage.addEventListener('blur', () => {
+        if (!viewerStage.matches(':hover') && touchPointer === undefined) resetMagnification();
+      });
+    } else {
+      viewerStage.removeAttribute('tabindex');
+      viewerStage.setAttribute('aria-label', 'Enlarged screenshot');
+    }
 
     document.querySelectorAll('.screenshot-link').forEach((link) => {
       link.setAttribute('aria-haspopup', 'dialog');
@@ -200,6 +233,9 @@
         viewerStage.classList.toggle('long-shot', link.hasAttribute('data-long-shot'));
         viewer.showModal();
         closeViewer.focus();
+        if (isAndroid && window.matchMedia('(orientation: landscape) and (max-height: 36rem)').matches) {
+          viewer.scrollTop = 0;
+        }
       });
     });
     closeViewer.addEventListener('click', () => viewer.close());
@@ -225,14 +261,16 @@
     const shareButton = document.getElementById('share-page');
     const shareAddress = document.getElementById('share-address');
     const shareStatus = document.getElementById('share-status');
-    const websiteUrl = shareAddress.value;
+    const websiteUrl = new URL(shareAddress.value, location.href).href;
+    shareAddress.value = websiteUrl;
     shareAddress.hidden = true;
     shareButton.hidden = false;
     shareButton.addEventListener('click', async () => {
       shareStatus.textContent = '';
       if (typeof navigator.share === 'function') {
         try {
-          await navigator.share({ title: 'Jmusic Banjo Tools', url: websiteUrl });
+          await navigator.share({ title: 'Jmusic', url: websiteUrl });
+          shareStatus.textContent = shareStatus.dataset.shareSuccess ?? '';
           return;
         } catch (error) {
           if (error.name === 'AbortError') return;
@@ -252,5 +290,65 @@
 
   document.getElementById('apk-download')?.addEventListener('click', () => {
     document.getElementById('download-message').hidden = false;
+  });
+
+  if (location.origin !== 'https://jmusic000.github.io') return;
+
+  const counterService = 'https://banjo-head-tuning-helper-counters.banjoman1963.workers.dev';
+  const viewers = document.getElementById('entrance-view-count') ??
+    document.getElementById('view-count');
+  const downloads = document.getElementById('download-count');
+
+  if (viewers) {
+    viewers.textContent = '\u2014';
+    viewers.closest('dl')?.setAttribute('aria-label', 'Website activity');
+  }
+  if (downloads) downloads.textContent = '\u2014';
+  const previewNote = document.querySelector('.counter-preview-note');
+  if (previewNote) previewNote.hidden = true;
+
+  async function counterRequest(path, method = 'GET') {
+    try {
+      const response = await fetch(counterService + path, {
+        method, credentials: 'omit', cache: 'no-store', keepalive: method === 'POST',
+      });
+      if (response.ok) return await response.json();
+    } catch {
+      // Counter service failures leave the page and its download link usable.
+    }
+    return null;
+  }
+
+  function displayTotals(totals) {
+    if (viewers && Number.isSafeInteger(totals?.views) && totals.views >= 0) {
+      viewers.textContent = totals.views.toLocaleString();
+    }
+    if (downloads && Number.isSafeInteger(totals?.downloads) && totals.downloads >= 0) {
+      downloads.textContent = totals.downloads.toLocaleString();
+    }
+  }
+
+  function claimViewerSession() {
+    try {
+      const key = 'jmusic-viewer-counted';
+      if (sessionStorage.getItem(key) !== null) return false;
+      // Claim before sending so navigation or an ambiguous response cannot repeat the write.
+      sessionStorage.setItem(key, '1');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  if (claimViewerSession()) {
+    counterRequest('/view', 'POST').then(async (totals) => {
+      displayTotals(totals ?? (viewers || downloads ? await counterRequest('/stats') : null));
+    });
+  } else if (viewers || downloads) {
+    counterRequest('/stats').then(displayTotals);
+  }
+
+  document.getElementById('apk-download')?.addEventListener('click', () => {
+    void counterRequest('/download', 'POST');
   });
 })();
