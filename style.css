@@ -41,8 +41,8 @@ input, textarea, [contenteditable]:not([contenteditable="false"]) { caret-color:
 [hidden] { display: none !important; }
 p { margin: .65em 0 .95em; text-align: left; }
 h1, h2 { color: var(--app-gold); text-align: center; line-height: 1.15; margin: 0 0 .62em; text-wrap: balance; caret-color: transparent; }
-h2, .section-title { font-weight: 650; font-size: clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem); }
-.subheading { font-weight: 650; font-size: clamp(1.25rem, 1.12rem + .55vw, 1.55rem); line-height: 1.15; }
+h2, .section-title { font-weight: 650; font-size: calc((clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem)) * var(--android-type-scale, 1)); }
+.subheading { font-weight: 650; font-size: calc((clamp(1.25rem, 1.12rem + .55vw, 1.55rem)) * var(--android-type-scale, 1)); line-height: 1.15; }
 #main:focus { outline: none; }
 :focus-visible { outline: 3px solid var(--app-gold); outline-offset: 4px; }
 ::-webkit-scrollbar { width: 16px; height: 16px; }
@@ -68,7 +68,7 @@ h2, .section-title { font-weight: 650; font-size: clamp(1.65rem, 1.35rem + 1.17v
   min-height: var(--frame-height);
   padding: .6rem calc(var(--frame-end) * .84);
 }
-h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; font-weight: 400; font-size: clamp(2.05rem, 1.42rem + 2.8vw, 3.4rem); margin-bottom: 0; letter-spacing: -.025em; }
+h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; font-weight: 400; font-size: calc((clamp(2.05rem, 1.42rem + 2.8vw, 3.4rem)) * var(--android-type-scale, 1)); margin-bottom: 0; letter-spacing: -.025em; }
 .mobile-title-break { display: none; }
 .title-rail, .title-end, .title-crest {
   position: absolute;
@@ -98,19 +98,18 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 .frame-inner { stroke: #634629; stroke-width: .75; }
 .frame-scroll { stroke: #987547; stroke-width: 1.1; }
 .frame-engraving { stroke: #745334; stroke-width: .8; }
-.lede { max-width: 34ch; margin: 0 auto var(--hero-gap); font-size: clamp(1.04rem, .96rem + .45vw, 1.24rem); color: var(--app-gold); }
+.lede { max-width: 34ch; margin: 0 auto var(--hero-gap); font-size: calc((clamp(1.04rem, .96rem + .45vw, 1.24rem)) * var(--android-type-scale, 1)); color: var(--app-gold); }
 .lede a { color: inherit; }
 .hero-visual { margin: 0; justify-self: center; }
 .hero-phone { width: auto; height: auto; max-height: min(43.4rem, 106.4svh); max-width: 100%; }
 .phone-link { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem; max-width: 24rem; margin-inline: auto; border: 1px solid var(--fine); border-radius: .4rem; background: var(--panel); padding: .7rem .85rem; }
 .phone-link a { display: block; flex-shrink: 0; }
 .phone-link img { width: clamp(5.8rem, 11vw, 7rem); background: #fff; }
-.phone-link h2 { font-size: clamp(1.2rem, 1.07rem + .65vw, 1.55rem); margin-bottom: .28rem; }
+.phone-link h2 { font-size: calc((clamp(1.2rem, 1.07rem + .65vw, 1.55rem)) * var(--android-type-scale, 1)); margin-bottom: .28rem; }
 .phone-link p { margin: 0; line-height: 1.45; }
-.button.welcome-download { display: flex; width: min(100%, 24rem); min-height: 2.95rem; margin: .76rem auto 0; background: var(--app-gold); color: var(--bg); border-color: var(--app-gold); font-size: 1.1rem; font-weight: 800; }
+.button.welcome-download { display: flex; width: min(100%, 24rem); min-height: 2.95rem; margin: .76rem auto 0; background: var(--app-gold); color: var(--bg); border-color: var(--app-gold); font-size: calc((1.1rem) * var(--android-type-scale, 1)); font-weight: 800; }
 .button.welcome-download:hover { box-shadow: inset 0 0 0 2px #4f391e; }
-.is-android #android-qr-panel,
-.is-android #android-qr-panel + .welcome-download { display: none; }
+.is-android #android-qr-panel { display: none; }
 .is-android #home .lede { margin-bottom: 0; }
 
 .project-navigation {
@@ -134,7 +133,7 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
   min-height: 2.35rem;
   padding-inline: .25rem;
   color: var(--app-gold);
-  font-size: 1rem;
+  font-size: calc((1rem) * var(--android-type-scale, 1));
   text-decoration: underline;
   white-space: nowrap;
 }
@@ -160,21 +159,38 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 .site-navigation li a { overflow-wrap: anywhere; display: flex; height: 100%; align-items: center; justify-content: center; min-height: 2.55rem; padding: .38rem .5rem; border: 1px solid #5d564c; background: #211c15; border-radius: .25rem; text-decoration: none; color: var(--app-gold); line-height: 1.2; }
 .site-navigation li a[aria-current] { border-color: var(--fine); }
 .site-navigation li a:hover { background: #342d24; color: var(--app-gold); border-color: var(--fine); }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .15rem; min-height: 2.7rem; padding: .58rem 1rem; border: 1px solid transparent; border-radius: .36rem; text-align: center; line-height: 1.27; font: 650 .98rem/1.32 Roboto, sans-serif; text-decoration: none; cursor: pointer; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .15rem; min-height: 2.7rem; padding: .58rem 1rem; border: 1px solid transparent; border-radius: .36rem; text-align: center; line-height: 1.27; font: 650 calc(.98rem * var(--android-type-scale, 1))/1.32 Roboto, sans-serif; text-decoration: none; cursor: pointer; }
 .gold { background: var(--button); color: var(--app-gold); border-color: #9a8159; }
 .gold:hover { background: #382d1d; }
 
 .section { width: var(--wrap); margin: 0 auto 1.55rem; padding: clamp(1.2rem, 3.8vw, 2.8rem); border: 1px solid #605345; border-radius: .6rem; background: var(--panel); }
 #virus-section, #privacy { max-width: var(--menu-max-width); padding-block: clamp(.85rem, 2.4vw, 1.4rem); }
-#share { max-width: var(--menu-max-width); padding-block: clamp(1.85rem, 3vw, 2.1rem); }
+#share {
+  --share-space: clamp(1.85rem, 3vw, 2.1rem);
+  max-width: var(--menu-max-width);
+  padding-block: var(--share-space);
+}
+#share-title { display: grid; gap: var(--share-space); }
+#share .counters { width: 100%; margin: 0 auto; }
 #virus-section { margin-block-start: clamp(.85rem, 2.4vw, 1.4rem); }
 #story, #contact { max-width: var(--menu-max-width); }
-#privacy .reading p:last-child { margin-bottom: 0; }
+#privacy .reading p:last-child { margin-bottom: 0; text-align: center; }
 .section > .wrap, .section > .reading { width: 100%; }
 .section .reading { max-width: 37rem; }
 .story { max-width: 38rem; }
-.story .drumdial-link { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1.25rem; text-align: center; }
-.story p:last-of-type { color: var(--app-gold); font-weight: 700; }
+.drumdial-transition {
+  display: grid;
+  gap: .4em;
+  margin: .95em 0;
+}
+.story .drumdial-transition > p { margin: 0; color: inherit; font-weight: inherit; }
+.story .drumdial-transition > .drumdial-link {
+  text-align: center;
+  margin-block-end: max(0px, calc(var(--drumdial-lead-height, 1lh) - 1lh));
+}
+.is-android .story .drumdial-transition > .drumdial-link { margin-block-end: 0; }
+.drumdial-link a { font-size: 1.15em; }
+.story > p:last-of-type { color: var(--app-gold); font-weight: 700; }
 .blessing-ending { white-space: nowrap; }
 .blessing-ending img {
   display: inline-block;
@@ -197,9 +213,12 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 .screenshot-item .screenshot-link[data-long-shot] img { width: auto; max-width: 100%; clip-path: inset(0 3.7%); }
 .screenshot-item figcaption { margin-top: .45rem; color: var(--app-gold); }
 .download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 1rem; }
+.is-android .download-grid { grid-template-columns: minmax(0, 1fr); }
 .download-panel, .install-panel { padding: clamp(.85rem, 2.6vw, 1.45rem); border: 1px solid #605345; border-radius: .34rem; background: #1d180f; }
 .download-panel { display: flex; flex-direction: column; }
 .download-visual { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, min(7.15rem, 24.6svh))); place-content: center; gap: clamp(.55rem, 2vw, .9rem); margin: 0; padding-block-start: calc(clamp(.85rem, 2.6vw, 1.45rem) + 1px - .2rem); }
+.is-android .download-visual { margin-block-end: 1rem; }
+.is-android #apk-download { width: fit-content; align-self: center; }
 .download-visual img { width: 100%; height: auto; }
 .download-visual figcaption { grid-column: 1 / -1; text-align: center; }
 .download-thumbnail { position: relative; min-width: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
@@ -212,15 +231,15 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 .download-panel p:last-child, .install-panel p:last-child { margin-bottom: 0; }
 #download-message { margin-top: .9rem; padding: .65rem .85rem; border: 1px solid var(--fine); border-radius: .25rem; color: var(--app-gold); }
 #download-message p, #share-status { text-align: center; }
+#download-message p { margin: 0; }
 #download-number { font-weight: 700; }
 .security-action, .share-controls { display: grid; justify-items: center; gap: .55rem; }
-#share-address { width: min(100%, 31rem); padding: .43rem .56rem; border: 1px solid var(--fine); border-radius: .2rem; background: var(--bg); color: var(--app-gold); }
 #share-status:empty { display: none; }
 .counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; max-width: 27rem; margin: 1.35rem auto 0; text-align: center; }
 .counters > div { padding: .7rem .45rem; border: 1px solid var(--fine); border-radius: .32rem; background: var(--bg); }
-.counters dd { margin: .15rem 0 0; color: var(--app-gold); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.counters dd { margin: .15rem 0 0; color: var(--app-gold); font-size: calc((1.6rem) * var(--android-type-scale, 1)); font-variant-numeric: tabular-nums; }
 .counters-single { grid-template-columns: minmax(0, 1fr); max-width: 13.175rem; }
-.counter-preview-note { font-size: .85rem; text-align: center; }
+.counter-preview-note { font-size: calc((.85rem) * var(--android-type-scale, 1)); text-align: center; }
 #share .counters dd { overflow-wrap: anywhere; }
 #share-title { position: relative; }
 #share .counter-preview-note {
@@ -243,7 +262,7 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
   text-align: center;
 }
 .project-gift h1 {
-  font: 400 calc(clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem) * .72)/1.15 Marcellus, serif;
+  font: 400 calc(clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem) * .72 * var(--android-type-scale, 1))/1.15 Marcellus, serif;
 }
 .project-gift p { max-width: 46ch; margin: .65rem auto 0; text-align: left; }
 .gift-payment {
@@ -261,13 +280,19 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
   font-size: .9em;
   color: var(--app-gold);
 }
+.is-android .gift-tab-note { font-size: inherit; }
 .gift-privacy { grid-column: 2; grid-row: 1; }
 @media (max-width: 37rem) {
   .gift-payment { grid-template-columns: 1fr; }
   .gift-payment .button { justify-self: center; }
   .gift-tab-note, .gift-privacy { grid-column: auto; grid-row: auto; }
 }
-.gift-payment .button:hover { background: var(--button); }
+:is(.gift-payment .button, .is-android #apk-download) {
+  background: var(--app-gold);
+  color: var(--bg);
+  border-color: var(--app-gold);
+}
+:is(.gift-payment .button, .is-android #apk-download):hover { background: #f5dda9; }
 
 .footer { padding-block: 0 1.4rem; color: var(--app-gold); }
 .footer p { margin: 0; font: inherit; text-align: center; }
@@ -278,7 +303,7 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 .viewer-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: .42rem; caret-color: transparent; }
 .viewer-navigation { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .42rem; max-width: 100%; }
 .viewer-navigation .button { min-width: 0; padding-inline: clamp(.3rem, 2vw, 1rem); overflow-wrap: anywhere; }
-.viewer-hint { flex-basis: 100%; margin: 0; font-size: .85rem; text-align: center; }
+.viewer-hint { flex-basis: 100%; margin: 0; font-size: calc((.85rem) * var(--android-type-scale, 1)); text-align: center; }
 .viewer-touch-hint { display: none; }
 .viewer-stage { justify-self: center; max-width: min(90%, 26rem); overflow: clip; touch-action: pinch-zoom; cursor: zoom-in; }
 .viewer-stage img { width: auto; height: auto; max-height: min(68dvh, max(1px, calc(94dvh - var(--viewer-controls-space, 7.5rem)))); pointer-events: none; user-select: none; }
@@ -318,14 +343,14 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 }
 @media (max-width: 37rem) {
   :root { --wrap: calc(100% - 1.6rem); }
-  #share .counters dt { font-size: clamp(.575rem, 4vw, 1rem); }
+  #share .counters dt { font-size: calc((clamp(.575rem, 4vw, 1rem)) * var(--android-type-scale, 1)); }
   .hero-grid, .steps, .download-grid { grid-template-columns: 1fr; }
   .hero-grid { --hero-gap: .9rem; padding-block: 1.15rem .75rem; }
   .title-frame {
     --frame-height: clamp(5.5rem, 34vw, 7.5rem);
     --frame-end: calc(var(--frame-height) * .40);
   }
-  .title-frame h1, .project-banner-title { font-size: clamp(1.05rem, 7vw, 1.95rem); white-space: nowrap; }
+  .title-frame h1, .project-banner-title { font-size: calc((clamp(1.05rem, 7vw, 1.95rem)) * var(--android-type-scale, 1)); white-space: nowrap; }
   .mobile-title-break { display: inline; }
   .hero-phone { max-height: min(23rem, 67svh); }
   .site-navigation ul, .screenshots-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -339,26 +364,27 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 }
 
 .is-android {
-  --android-heading-size: calc(clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem) * .72);
+  --android-type-scale: .83;
+  --android-heading-size: calc(clamp(1.65rem, 1.35rem + 1.17vw, 2.35rem) * .72 * var(--android-type-scale, 1));
 }
-.is-android body { font-size: clamp(.9rem, .875rem + .16vw, .98rem); line-height: 1.5; }
+.is-android body { font-size: calc((clamp(.9rem, .875rem + .16vw, .98rem)) * var(--android-type-scale, 1)); line-height: 1.5; }
 .is-android :is(.section-title, #missing-title) { font-size: var(--android-heading-size); }
 .is-android .subheading { font-size: calc(var(--android-heading-size) * .86); }
 .is-android .section { margin-bottom: 1rem; padding: clamp(.85rem, 2.8vw, 2rem); }
 .is-android :is(.section, .hero-copy) p { text-align: left; }
 .is-android :is(.section, .hero-copy) { overflow-wrap: break-word; }
 .is-android .lede { font-size: inherit; }
-.is-android .project-navigation a { font-size: .94rem; }
+.is-android .project-navigation a { font-size: calc((.94rem) * var(--android-type-scale, 1)); }
 .is-android .site-navigation ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .is-android .site-navigation li a { overflow-wrap: normal; }
 .is-android .counters { gap: .45rem; max-width: 24rem; }
 .is-android .counters-single { max-width: 11rem; }
 .is-android .counters > div { padding: .48rem .4rem; }
-.is-android #share .counters dt { font-size: .9rem; }
-.is-android .counters dd { font-size: 1.4rem; }
+.is-android #share .counters dt { font-size: calc((.9rem) * var(--android-type-scale, 1)); }
+.is-android .counters dd { font-size: calc((1.4rem) * var(--android-type-scale, 1)); }
 .is-android #share .counter-preview-note { text-align: center; }
-.is-android #share { padding-block: 1.7rem; }
-.is-android .footer { padding-bottom: 1.05rem; font-size: .625rem; line-height: 1.45; }
+.is-android #share { --share-space: 1.7rem; }
+.is-android .footer { padding-bottom: 1.05rem; font-size: calc((.625rem) * var(--android-type-scale, 1)); line-height: 1.45; }
 
 .is-android .viewer-hint { display: none; }
 .is-android .picture-viewer[open] { height: 92dvh; max-height: 92dvh; overflow: auto; }
@@ -369,7 +395,7 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
 .is-android .viewer-tools :is(a, button) {
   min-height: 2.3rem;
   padding: .24rem .4rem;
-  font-size: .86rem;
+  font-size: calc((.86rem) * var(--android-type-scale, 1));
   overflow-wrap: normal;
   word-break: normal;
 }
@@ -399,3 +425,24 @@ h1:not(.section-title), .project-banner-title { font-family: Marcellus, serif; f
   .is-android :is(.download-panel, .install-panel, .steps li) { padding: .75rem; }
   .is-android .screenshots-gallery { gap: .5rem; }
 }
+
+/* Keep the existing framed share action readable from narrow phones upward. */
+#share-page { max-width: 100%; padding-inline: clamp(.55rem, 3vw, 1.1rem); }
+#share-status { margin: 0; max-width: 42ch; text-align: center; }
+#share-status:empty { margin: 0; }
+.hero-security-link { display: inline-block; margin-top: .3em; }
+#android-qr-panel { margin-bottom: .65rem; }
+.download-security { margin-block: .85rem; }
+.download-security p { margin-block: .55rem; }
+.gift-action { display: grid; justify-items: center; gap: .48rem; min-width: 0; }
+.gift-ornament {
+  display: block;
+  width: min(8.5rem, 65%);
+  height: auto;
+  fill: none;
+  stroke: #a78a55;
+  stroke-linecap: round;
+  stroke-width: 1;
+}
+.gift-ornament-upper { transform: rotate(180deg); }
+.gift-ornament .entrance-ornament-center { fill: #a78a55; }

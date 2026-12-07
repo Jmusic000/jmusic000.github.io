@@ -10,6 +10,17 @@
     document.querySelectorAll('[data-android-viewer-label]').forEach((control) => {
       control.textContent = control.dataset.androidViewerLabel;
     });
+    const installPanel = document.querySelector('.download-grid > .install-panel');
+    if (installPanel) {
+      const downloadLabel = 'Download and Install This App';
+      installPanel.parentElement.prepend(installPanel);
+      document.getElementById('download-title').textContent = 'How to Download and Install';
+      const downloadButton = document.getElementById('apk-download');
+      downloadButton.textContent = downloadLabel;
+      downloadButton.before(document.querySelector('.download-visual'));
+      installPanel.querySelector('li strong').textContent = downloadLabel;
+    }
+
     const projectMenu = document.getElementById('menu');
     const projectsRow = document.querySelector('.menu-projects-link');
     const projectsLink = projectsRow?.querySelector('a');
@@ -96,9 +107,10 @@
     const end = Math.max(0, Math.min(start + top - margin, scrollRoot.scrollHeight - scrollRoot.clientHeight));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    firstLink.focus({ preventScroll: true });
+
     function finishScroll() {
       scrollRoot.scrollTop = end;
-      firstLink.focus({ preventScroll: true });
     }
 
     if (reduceMotion || start === end) {
@@ -257,33 +269,28 @@
     });
   }
 
-  if (document.getElementById('share-page')) {
-    const shareButton = document.getElementById('share-page');
-    const shareAddress = document.getElementById('share-address');
+  const drumdialTransition = document.querySelector('.drumdial-transition');
+  if (drumdialTransition && !isAndroid) {
+    const lead = drumdialTransition.firstElementChild;
+    const updateSpacing = () => {
+      // Balance from the preceding paragraph's first line even when it wraps.
+      drumdialTransition.style.setProperty('--drumdial-lead-height', `${lead.getBoundingClientRect().height}px`);
+    };
+    updateSpacing();
+    new ResizeObserver(updateSpacing).observe(lead);
+  }
+
+  const shareButton = document.getElementById('share-page');
+  if (shareButton) {
     const shareStatus = document.getElementById('share-status');
-    const websiteUrl = new URL(shareAddress.value, location.href).href;
-    shareAddress.value = websiteUrl;
-    shareAddress.hidden = true;
     shareButton.hidden = false;
     shareButton.addEventListener('click', async () => {
       shareStatus.textContent = '';
-      if (typeof navigator.share === 'function') {
-        try {
-          await navigator.share({ title: 'Jmusic', url: websiteUrl });
-          shareStatus.textContent = shareStatus.dataset.shareSuccess ?? '';
-          return;
-        } catch (error) {
-          if (error.name === 'AbortError') return;
-        }
-      }
       try {
-        await navigator.clipboard.writeText(websiteUrl);
+        await navigator.clipboard.writeText('https://jmusic000.github.io/');
         shareStatus.textContent = 'Link copied. You can paste it into a message to a friend.';
-      } catch (_) {
-        shareAddress.hidden = false;
-        shareAddress.focus();
-        shareAddress.select();
-        shareStatus.textContent = 'The website address is selected below. You can copy it to share with a friend.';
+      } catch {
+        shareStatus.textContent = 'Could not copy the link. You can copy it from the Jmusic entrance page address bar.';
       }
     });
   }
@@ -295,8 +302,8 @@
   if (location.origin !== 'https://jmusic000.github.io') return;
 
   const counterService = 'https://banjo-head-tuning-helper-counters.banjoman1963.workers.dev';
-  const viewers = document.getElementById('entrance-view-count') ??
-    document.getElementById('view-count');
+  const viewers = document.getElementById('entrance-view-count');
+  const entranceLoaded = location.pathname === '/' || location.pathname === '/index.html';
   const downloads = document.getElementById('download-count');
 
   if (viewers) {
@@ -328,19 +335,7 @@
     }
   }
 
-  function claimViewerSession() {
-    try {
-      const key = 'jmusic-viewer-counted';
-      if (sessionStorage.getItem(key) !== null) return false;
-      // Claim before sending so navigation or an ambiguous response cannot repeat the write.
-      sessionStorage.setItem(key, '1');
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  if (claimViewerSession()) {
+  if (entranceLoaded && viewers) {
     counterRequest('/view', 'POST').then(async (totals) => {
       displayTotals(totals ?? (viewers || downloads ? await counterRequest('/stats') : null));
     });

@@ -175,10 +175,6 @@
     align-items: center;
   }
 
-  /* The Share row sits below the Banjo Hangout link in the stacked layout. */
-  .entrance-main:has(#share-page:not([hidden])) {
-    margin-bottom: calc(var(--entrance-counter-gap) + var(--entrance-profile-row-gap) + var(--entrance-profile-line-height));
-  }
 }
 
 .entrance-share { margin-top: .55rem; }
@@ -209,7 +205,7 @@
 .is-android .entrance-project { gap: clamp(.85rem, 2.5vw, 1.5rem); padding-block: .85rem; }
 .is-android .entrance-section:not(.entrance-viewers) { margin-top: clamp(1.25rem, 3.8vw, 2rem); }
 .is-android .entrance-profile-links :is(a, button) { font-size: .96rem; }
-.is-android .entrance-main:has(#share-page:not([hidden])) { margin-bottom: var(--entrance-counter-gap); }
+.is-android .entrance-main:has(.entrance-profile-links a[href="/share/"]) { margin-bottom: var(--entrance-counter-gap); }
 .is-android .entrance-viewers { margin-top: calc(var(--entrance-counter-gap) + .01rem); }
 .is-android .entrance-viewers .counters-single { transform: none; }
 
