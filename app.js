@@ -99,7 +99,7 @@ try {
 }
 let dailyRefresh;
 let dailyRequest = 0;
-async function refreshDailyViews(recordVisit = false) {
+async function refreshDailyViews(recordVisit = false, retry = 0) {
   if (!dailyEndpoint) return;
   const currentRequest = ++dailyRequest;
   let delay = 60000;
@@ -128,6 +128,10 @@ async function refreshDailyViews(recordVisit = false) {
     delay = Math.min(delay, Math.max(100, resetAt - serverTime + 100));
   } catch {
     if (currentRequest !== dailyRequest) return;
+    if (retry < 2) {
+      dailyRefresh = setTimeout(() => refreshDailyViews(false, retry + 1), 1000 * (retry + 1));
+      return;
+    }
     dailyViews.textContent = '\u2014 Views Today';
     dailyViews.setAttribute('aria-label', 'Daily views unavailable');
   }
@@ -234,3 +238,46 @@ if (desktopLayout && !CSS.supports('selector(::-webkit-scrollbar)')) {
   new ResizeObserver(updateWideScrollbar).observe(document.body);
   configureWideScrollbar();
 }
+
+async function initializeFeedback() {
+  const group = document.querySelector('.feedback');
+  if (!group || !dailyEndpoint) return;
+  const endpoint = dailyEndpoint.replace(dailyPath, '/app-feedback');
+  const buttons = [...group.querySelectorAll('button')];
+  const status = group.querySelector('.feedback-error');
+  let voter;
+  let revision = 0;
+  let busy = false;
+  function identity() {
+    const key = 'jmusic-feedback-id';
+    const value = localStorage.getItem(key) || crypto.randomUUID();
+    localStorage.setItem(key, value);
+    return value;
+  }
+  try { voter = navigator.locks ? await navigator.locks.request('jmusic-feedback-id', identity) : identity(); } catch {}
+  async function update(answer) {
+    if (busy) return;
+    busy = true;
+    buttons.forEach(button => button.disabled = true);
+    try {
+      const headers = voter ? {'X-Voter':voter} : {};
+      if (answer) Object.assign(headers, {'X-Answer':answer, 'X-Revision':String(revision)});
+      const response = await fetch(endpoint, {method:answer ? 'PUT' : 'GET', headers, cache:'no-store', signal:AbortSignal.timeout(8000)});
+      if (!response.ok && response.status !== 409) throw Error();
+      const data = await response.json();
+      if (![data.yes,data.no,data.revision].every(n => Number.isSafeInteger(n) && n >= 0) || ![null,'yes','no'].includes(data.answer)) throw Error();
+      revision = data.revision;
+      for (const button of buttons) {
+        const name = button.dataset.answer;
+        button.setAttribute('aria-pressed', String(data.answer === name));
+        button.nextElementSibling.textContent = data[name].toLocaleString();
+      }
+      status.textContent = response.status === 409 ? 'Your vote changed in another tab. Please choose again.' : '';
+    } catch { status.textContent = answer ? 'Vote could not be confirmed. Please try again.' : 'Vote counts unavailable.'; }
+    finally { busy = false; buttons.forEach(button => button.disabled = !voter); }
+  }
+  buttons.forEach(button => button.addEventListener('click', () => update(button.dataset.answer)));
+  window.addEventListener('pageshow', event => { if (event.persisted) update(); });
+  await update();
+}
+initializeFeedback();

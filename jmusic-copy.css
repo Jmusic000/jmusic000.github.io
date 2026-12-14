@@ -29,3 +29,24 @@
   #jmusic .closing-message { gap: 1.05rem; }
   #jmusic .blessing img { width: 1.395rem; }
 }
+
+.feedback { width: 100%; margin: 1rem auto 0; text-align: center; }
+.feedback #feedback-question { font: inherit; margin: 0 0 .4rem; }
+.feedback-options { display: flex; column-gap: min(96px, 12vw, max(0px, calc(100% - 9rem))); justify-content: center; }
+.feedback-options .button { font-family: inherit; min-height: 44px; width: 4.5rem; padding: .3rem .6rem; cursor: pointer; }
+#download .feedback-options .button {
+  background-color: var(--page, #291c13);
+  color: var(--button, #c9b07b);
+  border-color: currentColor;
+}
+#download .feedback-options .button[aria-pressed="true"] {
+  background-color: var(--button, #c9b07b);
+  color: var(--ink, #24180f);
+  border-color: var(--button, #c9b07b);
+}
+#download .feedback-options .button:focus-visible {
+  outline: 2px solid var(--gold, #c9b07b);
+  outline-offset: 3px;
+}
+.feedback-options output { color: var(--button, #c9b07b); display: block; margin-top: .2rem; font-variant-numeric: lining-nums tabular-nums; }
+.feedback .feedback-error:empty { display: none; }

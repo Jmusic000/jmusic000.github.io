@@ -458,4 +458,4 @@ footer .back-to-top { margin-top: .9rem; min-height: 44px; }
 /* Approved desktop comparison color corrections. */
 .header .brand-word { color: #c9b07b; }
 .hero-download > .button:not(:hover), .download-action > .button:not(:hover),
-.gift-action > .button:not(:hover), #gift-close:not(:hover) { background-color: #c9b07b; }
+.feedback-options .button:not(:hover), .gift-action > .button:not(:hover), #gift-close:not(:hover) { background-color: #c9b07b; }
